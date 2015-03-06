@@ -14,7 +14,7 @@ There are many tutorials on the web for learning this technique in general, but 
 
 ## Luajit FFI Bindings
 
-In addition to the normal Lua way of binding, we also have access to Luajit's [FFI extension](http://luajit.org/ext_ffi.html). that's built into the jit engine itself.  This is very fast and doesn't involve any C compiling beyond creating the raw library you wish to consume.  If it's an already existing system library, then you don't have to build anything.
+In addition to the normal Lua way of binding, we also have access to Luajit's [FFI extension](http://luajit.org/ext_ffi.html) that's built into the jit engine itself.  This is very fast and doesn't involve any C compiling beyond creating the raw library you wish to consume.  If it's an already existing system library, then you don't have to build anything.
 
 The FFI interface is much more flexible, there is nothing special about it's usage in the lit ecosystem.
 
