@@ -1,4 +1,4 @@
-While the luvi base provides a great amount of nativ system APIs, sometimes it's nessecary to use or create libraries written in C.
+While the luvi base provides a great amount of native system APIs, sometimes it's nessecary to use or create libraries written in C.
 
 There are two basic ways to consume C libraries in the luajit runtime, both involve compiling shared libraries (so/dll/dynlib) for each platform and machine architecture you want to support.  Also you need to watch out for system libraries that vary between machines.  In general avoid dependencies and link against an older version of libc on unixes.
 
