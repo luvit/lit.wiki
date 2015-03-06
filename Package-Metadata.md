@@ -73,3 +73,5 @@ files = {
 ```
 
 Will match `libs/foo.lua` and `package.lua` and `init.lua`, but not `tests/run.lua`.  Since the first rule is a positive rule, this is a white-list and any files not matched by any of these rules will also be ignored.  So it won't include `README.md` or `LICENSE`.
+
+Do note that there is a big difference between `**` and `*`.  The former will match anything including path separators while the single asterisk will only match the folder specified.  `*.lua` will match `main.lua`, but not `libs/apple.lua`.  All rules match to absolute paths relative to the `package.lua` containing the `rules` list.
