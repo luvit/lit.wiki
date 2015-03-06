@@ -1,33 +1,5 @@
 All packages managed by lit have metadata in the form of a lua table.  This data is free-form and only a few parameters are meaningful to lit.
 
-## Metadata Storage
-
-There are two ways to embed metadata in a package.  One is in the code itself as modifications to the `exports` table first thing in the file.
-
-```lua
-exports.name = "creationix/happy"
-exports.version = "1.2.3"
-
-local app = require('super-app')
-...
-```
-
-The metadata scanner will evaluate the lua code in a sandbox that bails on the first error.  Since require isn't defined in this sandbox, this usually means till your first require.
-
-Using this format, you can publish single-file packages to lit.  When publishing or adding them, simply point to the lua file directly `lit publish happy.lua`.
-
-If the package is a folder, then lit will search for `package.lua` first and then `init.lua` if that's not found.
-Generally init.lua will be your main exports and contain code and have exports embedded at the top just like single-file packages.  But since `package.lua` is used exclusively for lit metadata, it's format is generally:
-
-```lua
-return {
-  name = "creationix/happy",
-  version = "1.2.3",
-  ...
-}
-```
-
-If your file returns without throwing an error in the sandbox and returns a table value, then this will be used instead of the passed `exports` table.
 
 ## meta.name
 
@@ -104,3 +76,32 @@ files = {
 Will match `libs/foo.lua` and `package.lua` and `init.lua`, but not `tests/run.lua`.  Since the first rule is a positive rule, this is a white-list and any files not matched by any of these rules will also be ignored.  So it won't include `README.md` or `LICENSE`.
 
 Do note that there is a big difference between `**` and `*`.  The former will match anything including path separators while the single asterisk will only match the folder specified.  `*.lua` will match `main.lua`, but not `libs/apple.lua`.  All rules match to absolute paths relative to the `package.lua` containing the `rules` list.
+
+## Metadata Storage
+
+There are two ways to embed metadata in a package.  One is in the code itself as modifications to the `exports` table first thing in the file.
+
+```lua
+exports.name = "creationix/happy"
+exports.version = "1.2.3"
+
+local app = require('super-app')
+...
+```
+
+The metadata scanner will evaluate the lua code in a sandbox that bails on the first error.  Since require isn't defined in this sandbox, this usually means till your first require.
+
+Using this format, you can publish single-file packages to lit.  When publishing or adding them, simply point to the lua file directly `lit publish happy.lua`.
+
+If the package is a folder, then lit will search for `package.lua` first and then `init.lua` if that's not found.
+Generally init.lua will be your main exports and contain code and have exports embedded at the top just like single-file packages.  But since `package.lua` is used exclusively for lit metadata, it's format is generally:
+
+```lua
+return {
+  name = "creationix/happy",
+  version = "1.2.3",
+  ...
+}
+```
+
+If your file returns without throwing an error in the sandbox and returns a table value, then this will be used instead of the passed `exports` table.
