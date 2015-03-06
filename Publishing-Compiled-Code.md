@@ -93,6 +93,32 @@ ffi.cdef(bundle.readfile(pathJoin(base, "glfw.h")))
 ffi.cdef(bundle.readfile(pathJoin(base, "wrapper.h")))
 ```
 
+## Bundling Lua C API Libraries
+
+Bundling of Lua bindings is more or less the same, except you want to integrate with the require system.
+The easiest way to do this is you place the libraries at `libs/$OS-$ARCH/*`.
+
+Suppose you had the following layout:
+
+```
+├── init.lua
+├── libs
+│   ├── Linux-x64
+│   │   └── foobar.so
+│   ├── OSX-x64
+│   │   └── foobar.so
+│   └── Windowx-x64
+│       └── foobar.dll
+└── package.lua
+```
+
+Loading the `foobar` binding would be as simple as:
+
+```lua
+local ffi = require('ffi')
+local foobar = require(ffi.os .. "-" .. ffi.arch .. "/foobar")
+```
+
 ## Example Makefiles
 
 Automation will help in creating these binaries on various machines. I like to maintin some scripts in the form of `Makefile` and `make.bat` for unix and windows.
