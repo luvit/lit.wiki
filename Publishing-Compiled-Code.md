@@ -4,7 +4,7 @@ There are two basic ways to consume C libraries in the luajit runtime, both invo
 
 ## Lua C API Bindings
 
-The first way to interact with luajit is through the normal [Lua C API](http://www.lua.org/manual/5.1/manual.html#3).  Essentially this involves writing some C code to glue between your lua code and C library or system you wish ti access.
+The first way to interact with luajit is through the normal [Lua C API](http://www.lua.org/manual/5.1/manual.html#3).  Essentially this involves writing some C code to glue between your lua code and C library or system you wish to access.
 
 There are many tutorials on the web for learning this technique in general, but there are a few things particluar to this environment.
 
