@@ -134,7 +134,7 @@ return {
 
 ## Example Makefiles
 
-Automation will help in creating these binaries on various machines. I like to maintin some scripts in the form of `Makefile` and `make.bat` for unix and windows.
+Automation will help in creating these binaries on various machines. I like to maintain some scripts in the form of `Makefile` and `make.bat` for unix and windows.
 
 ```makefile
 LUAJIT_OS=$(shell luajit -e "print(require('ffi').os)")
