@@ -57,6 +57,19 @@ return {
 }
 ```
 
+The package.lua for this would look something like:
+
+```lua
+return {
+  name = "foobar",
+  version = "0.1.2",
+  files = {
+    "*.lua",
+    "libs/$OS-$ARCH/*"
+  }
+}
+```
+
 When publishing, lit will match broadly the `$OS` and `$ARCH` variables and try to match all the possible values for `ffi.os` and `ffi.arch` in luajit.  This way your git repository can contain pre-built binaries for all the platforms you support in one place.  When it's published to lit, it will contain all the variants.
 
 But when someone consumes your library, lit will match them exactly as the values of `ffi.os` and `ffi.arch` so that your app only contains the versions needed for the machine it's running on.  This affects the `lit make` and `lit install` commands.
