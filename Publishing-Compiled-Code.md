@@ -107,7 +107,7 @@ Suppose you had the following layout:
 │   │   └── foobar.so
 │   ├── OSX-x64
 │   │   └── foobar.so
-│   └── Windowx-x64
+│   └── Windows-x64
 │       └── foobar.dll
 └── package.lua
 ```
