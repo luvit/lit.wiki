@@ -119,7 +119,7 @@ local ffi = require('ffi')
 local foobar = require(ffi.os .. "-" .. ffi.arch .. "/foobar")
 ```
 
-The package.lua for this would look something like:
+The `package.lua` for this would look something like:
 
 ```lua
 return {
