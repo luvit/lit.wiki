@@ -1,5 +1,34 @@
 All packages managed by lit have metadata in the form of a lua table.  This data is free-form and only a few parameters are meaningful to lit.
 
+## Metadata Storage
+
+There are two ways to embed metadata in a package.  One is in the code itself as modifications to the `exports` table first thing in the file.
+
+```lua
+exports.name = "creationix/happy"
+exports.version = "1.2.3"
+
+local app = require('super-app')
+...
+```
+
+The metadata scanner will evaluate the lua code in a sandbox that bails on the first error.  Since require isn't defined in this sandbox, this usually means till your first require.
+
+Using this format, you can publish single-file packages to lit.  When publishing or adding them, simply point to the lua file directly `lit publish happy.lua`.
+
+If the package is a folder, then lit will search for `package.lua` first and then `init.lua` if that's not found.
+Generally init.lua will be your main exports and contain code and have exports embedded at the top just like single-file packages.  But since `package.lua` is used exclusively for lit metadata, it's format is generally:
+
+```lua
+return {
+  name = "creationix/happy",
+  version = "1.2.3",
+  ...
+}
+```
+
+If your file returns without throwing an error in the sandbox and returns a table value, then this will be used instead of the passed `exports` table.
+
 ## meta.name
 
 The first required field is the `name` field.  This will contain something like `creationix/git` or `luvit/luvit`, or even `crazybob/this/is/long`.  The only requirement is that the first segment in the path is the owner of the package.  It can be an individual github username or a github organization.  In the case of an organization you have to claim the org on lit to publish to it.
