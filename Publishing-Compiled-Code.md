@@ -61,6 +61,38 @@ When publishing, lit will match broadly the `$OS` and `$ARCH` variables and try 
 
 But when someone consumes your library, lit will match them exactly as the values of `ffi.os` and `ffi.arch` so that your app only contains the versions needed for the machine it's running on.  This affects the `lit make` and `lit install` commands.
 
+## Loading Bundled FFI Libraries
+
+```lua
+local ffi = require('ffi')
+local bundle = require('luvi').bundle
+
+-- Get path
+local base = module.dir:gsub("^bundle:", "")
+local dir = pathJoin(base, ffi.os .. "-" .. ffi.arch)
+local entries = bundle.readdir(dir)
+assert(entries and #entries == 2, "Expected 2 entries in arch folder")
+local mainPath, wrapperPath = unpack(entries)
+if mainPath:match("wrapper") then
+  mainPath, wrapperPath = wrapperPath, mainPath
+end
+
+-- Load the libraries into luajit's ffi system
+-- bundle.action returns the path if it's a real file already, but if not, 
+-- (it might be inside a zip bundle) it will write the file to a temporary
+-- place and give you the path.  It deletes the file when done.
+local glfw = bundle.action(dir .. '/' .. mainPath function (path)
+  return ffi.load(path)
+end)
+local wrapper = bundle.action(dir .. '/' .. wrapperPath, function (path)
+  return ffi.load(path)
+end)
+
+-- Tell luajit about the internals of the libraries
+ffi.cdef(bundle.readfile(pathJoin(base, "glfw.h")))
+ffi.cdef(bundle.readfile(pathJoin(base, "wrapper.h")))
+```
+
 ## Example Makefiles
 
 Automation will help in creating these binaries on various machines. I like to maintin some scripts in the form of `Makefile` and `make.bat` for unix and windows.
