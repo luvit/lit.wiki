@@ -10,7 +10,7 @@ lit auth yourusername
 
 This will download your public ssh keys from github and compare their fingerprints with the fingerprint of your key at `$HOME/.ssh/id_rsa`.
 
-You can use another private key by manually editing the key path in your local litconfig file, but it currently has to be an RSA key and it linked to your github account.
+You can use another private key by manually editing the key path in your local litconfig file, but it currently has to be an RSA key and is linked to your github account.
 
 See the main README for details on claiming a github organization to publish to.
 
