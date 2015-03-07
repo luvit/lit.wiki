@@ -130,7 +130,7 @@ p(meta)
 
 To install your dependencies, simply run `lit install` and it will grab any missing dependencies from `package.lua` and install them to `deps`.  This will not touch any existing packages in `deps`.  If you want to later update a package, you need to either `lit install some/name` or delete the local version and run `lit install`.  I will often add deps to my git ignores.
 
-``sh
+```sh
 cat deps >> .gitignore
 ```
 
