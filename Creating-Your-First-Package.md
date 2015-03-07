@@ -12,7 +12,7 @@ This will download your public ssh keys from github and compare their fingerprin
 
 You can use another private key by manually editing the key path in your local litconfig file, but it currently has to be an RSA key and is linked to your github account.
 
-See the main README for details on claiming a github organization to publish to.
+See the [main README](https://github.com/luvit/lit/blob/master/README.md#upstream-organization-management) for details on claiming a github organization to publish to.
 
 ## Create the Package
 
