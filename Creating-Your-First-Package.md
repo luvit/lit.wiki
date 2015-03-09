@@ -100,7 +100,7 @@ Make sure to point to the folder and not the `package.lua` file.
 
 ### Multi-File Application
 
-Lit also makes is trivial to create single-binary executables with all resources embedded in a zip file at the end of the file.
+Lit also makes it trivial to create single-binary executables with all resources embedded in a zip file at the end of the file.
 
 Create the files like before, but this time, make `main.lua` and `package.lua`.
 
@@ -131,7 +131,7 @@ p(meta)
 To install your dependencies, simply run `lit install` and it will grab any missing dependencies from `package.lua` and install them to `deps`.  This will not touch any existing packages in `deps`.  If you want to later update a package, you need to either `lit install some/name` or delete the local version and run `lit install`.  I will often add deps to my git ignores.
 
 ```sh
-cat deps >> .gitignore
+echo deps >> .gitignore
 ```
 
 Now to run this app can be done with `lit run` or by setting the `LUVI_APP` environment variable.
