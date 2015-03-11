@@ -1,10 +1,10 @@
 While the luvi base provides a great amount of native system APIs, sometimes it's necessary to use or create libraries written in C.
 
-There are two basic ways to consume C libraries in the luajit runtime, both involve compiling shared libraries (so/dll/dynlib) for each platform and machine architecture you want to support.  Also you need to watch out for system libraries that vary between machines.  In general avoid dependencies and link against an older version of libc on unixes.
+There are two basic ways to consume C libraries in the LuaJIT runtime, both involve compiling shared libraries (so/dll/dynlib) for each platform and machine architecture you want to support.  Also you need to watch out for system libraries that vary between machines.  In general avoid dependencies and link against an older version of libc on unixes.
 
 ## Lua C API Bindings
 
-The first way to interact with luajit is through the normal [Lua C API](http://www.lua.org/manual/5.1/manual.html#3).  Essentially this involves writing some C code to glue between your lua code and C library or system you wish to access.
+The first way to interact with LuaJIT is through the normal [Lua C API](http://www.lua.org/manual/5.1/manual.html#3).  Essentially this involves writing some C code to glue between your Lua code and C library or system you wish to access.
 
 There are many tutorials on the web for learning this technique in general, but there are a few things particluar to this environment.
 
@@ -12,9 +12,9 @@ There are many tutorials on the web for learning this technique in general, but 
  - Export a single C function named `luaopen_foobar` where `foobar` is the name of your library.  Then name the final shared library as `foobar.so` or `foobar.dll` depending on your platform.  This function needs to create your exports value on the stack and return it as a single return value.
  - The standard require module `luvit/require` automatically will look for these in the search path and load them with `package.loadlib`.
 
-## Luajit FFI Bindings
+## LuaJIT FFI Bindings
 
-In addition to the normal Lua way of binding, we also have access to Luajit's [FFI extension](http://luajit.org/ext_ffi.html) that's built into the jit engine itself.  This is very fast and doesn't involve any C compiling beyond creating the raw library you wish to consume.  If it's an already existing system library, then you don't have to build anything.
+In addition to the normal Lua way of binding, we also have access to LuaJIT's [FFI extension](http://luajit.org/ext_ffi.html) that's built into the jit engine itself.  This is very fast and doesn't involve any C compiling beyond creating the raw library you wish to consume.  If it's an already existing system library, then you don't have to build anything.
 
 The FFI interface is much more flexible, there is nothing special about it's usage in the lit ecosystem.
 
@@ -57,7 +57,7 @@ return {
 }
 ```
 
-When publishing, lit will match broadly the `$OS` and `$ARCH` variables and try to match all the possible values for `ffi.os` and `ffi.arch` in luajit.  This way your git repository can contain pre-built binaries for all the platforms you support in one place.  When it's published to lit, it will contain all the variants.
+When publishing, lit will match broadly the `$OS` and `$ARCH` variables and try to match all the possible values for `ffi.os` and `ffi.arch` in LuaJIT.  This way your git repository can contain pre-built binaries for all the platforms you support in one place.  When it's published to lit, it will contain all the variants.
 
 But when someone consumes your library, lit will match them exactly as the values of `ffi.os` and `ffi.arch` so that your app only contains the versions needed for the machine it's running on.  This affects the `lit make` and `lit install` commands.
 
