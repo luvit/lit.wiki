@@ -20,7 +20,7 @@ The FFI interface is much more flexible, there is nothing special about it's usa
 
 The `luvit/require` package that is used by almost all luvi/lit based runtimes has a couple really useful methods on the per-file `module` table.
 
-Sometimes you'll want to bundle the dll/so/dylib with your app instead of assuming it's pre-installed on the host system.  In this case, you'll know the path to the shared library relative to your script.  Using `module:action` you can get an absolute path to this dll for `ffi.load` to use.  Also if you're running in a luvi app as a bundled zip, this will extract the library to a temp folder, give you the path and clean up once the function returns.
+Sometimes you'll want to bundle the dll/so/dylib with your app instead of assuming it's pre-installed on the host system.  In this case, you'll know the path to the shared library relative to your script.  Using `module:action` you can get an absolute path to this dll for `ffi.load` to use.  Also if you're running in a luvi app as a bundled zip, this will extract the library to a temp folder, give you the path, and clean up once the function returns.
 
 So for example:
 
