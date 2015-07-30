@@ -18,6 +18,21 @@ In addition to the normal Lua way of binding, we also have access to LuaJIT's [F
 
 The FFI interface is much more flexible, there is nothing special about it's usage in the lit ecosystem.
 
+The `luvit/require` package that is used by almost all luvi/lit based runtimes has a couple really useful methods on the per-file `module` table.
+
+Sometimes you'll want to bundle the dll/so/dylib with your app instead of assuming it's pre-installed on the host system.  In this case, you'll know the path to the shared library relative to your script.  Using `module:action` you can get an absolute path to this dll for `ffi.load` to use.  Also if you're running in a luvi app as a bundled zip, this will extract the library to a temp folder, give you the path and clean up once the function returns.
+
+So for example:
+
+```lua
+local lib = module:action("./libs/mylib.so", ffi.load)
+```
+
+Also you'll usually want to include the headers (often modified or customized for luajit ffi) with your app.  In this case, you just want the contents of the file as a string for `ffi.cdef` to use.  Use the `module:load` method for this.
+
+```lua
+ffi.cdef(module:load("./include/someheader.h"))
+```
 ## Directory Structure
 
 As of lit v0.11.4, there are two magic variables in the files filter that help with including the correct binary blobs into your application or library.
