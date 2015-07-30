@@ -18,21 +18,6 @@ In addition to the normal Lua way of binding, we also have access to LuaJIT's [F
 
 The FFI interface is much more flexible, there is nothing special about it's usage in the lit ecosystem.
 
-The `luvit/require` package that is used by almost all luvi/lit based runtimes has a couple really useful methods on the per-file `module` table.
-
-Sometimes you'll want to bundle the dll/so/dylib with your app instead of assuming it's pre-installed on the host system.  In this case, you'll know the path to the shared library relative to your script.  Using `module:action` you can get an absolute path to this dll for `ffi.load` to use.  Also if you're running in a luvi app as a bundled zip, this will extract the library to a temp folder, give you the path, and clean up once the function returns.
-
-So for example:
-
-```lua
-local lib = module:action("./libs/mylib.so", ffi.load)
-```
-
-Also you'll usually want to include the headers (often modified or customized for luajit ffi) with your app.  In this case, you just want the contents of the file as a string for `ffi.cdef` to use.  Use the `module:load` method for this.
-
-```lua
-ffi.cdef(module:load("./include/someheader.h"))
-```
 ## Directory Structure
 
 As of lit v0.11.4, there are two magic variables in the files filter that help with including the correct binary blobs into your application or library.
@@ -78,34 +63,37 @@ But when someone consumes your library, lit will match them exactly as the value
 
 ## Loading Bundled FFI Libraries
 
+The `luvit/require` package that is used by almost all luvi/lit based runtimes has a couple really useful methods on the per-file `module` table.
+
+Sometimes you'll want to bundle the dll/so/dylib with your app instead of assuming it's pre-installed on the host system.  In this case, you'll know the path to the shared library relative to your script.  Using `module:action` you can get an absolute path to this dll for `ffi.load` to use.  Also if you're running in a luvi app as a bundled zip, this will extract the library to a temp folder, give you the path, and clean up once the function returns.
+
+So for example:
+
 ```lua
+local lib = module:action("./libs/mylib.so", ffi.load)
+```
+
+Also you'll usually want to include the headers (often modified or customized for luajit ffi) with your app.  In this case, you just want the contents of the file as a string for `ffi.cdef` to use.  Use the `module:load` method for this.
+
+```lua
+ffi.cdef(module:load("./include/someheader.h"))
+```
+
+A full example can be seen in the `creationix/gamepad` package.
+
+```lua
+local names = {
+  ["Windows-x64"] = "gamepad.dll",
+  ["Linux-arm"] = "libgamepad.so",
+  ["Linux-x64"] = "libgamepad.so",
+  ["OSX-x64"] = "libgamepad.dylib",
+}
+
 local ffi = require('ffi')
-local bundle = require('luvi').bundle
+ffi.cdef(module:load("gamepad.h"))
 
--- Get path
-local base = module.dir:gsub("^bundle:", "")
-local dir = pathJoin(base, ffi.os .. "-" .. ffi.arch)
-local entries = bundle.readdir(dir)
-assert(entries and #entries == 2, "Expected 2 entries in arch folder")
-local mainPath, wrapperPath = unpack(entries)
-if mainPath:match("wrapper") then
-  mainPath, wrapperPath = wrapperPath, mainPath
-end
-
--- Load the libraries into luajit's ffi system
--- bundle.action returns the path if it's a real file already, but if not, 
--- (it might be inside a zip bundle) it will write the file to a temporary
--- place and give you the path.  It deletes the file when done.
-local glfw = bundle.action(dir .. '/' .. mainPath function (path)
-  return ffi.load(path)
-end)
-local wrapper = bundle.action(dir .. '/' .. wrapperPath, function (path)
-  return ffi.load(path)
-end)
-
--- Tell luajit about the internals of the libraries
-ffi.cdef(bundle.readfile(pathJoin(base, "glfw.h")))
-ffi.cdef(bundle.readfile(pathJoin(base, "wrapper.h")))
+local arch = ffi.os .. "-" .. ffi.arch
+return module:action(arch .. "/" .. names[arch], ffi.load)
 ```
 
 ## Bundling Lua C API Libraries
