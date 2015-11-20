@@ -134,17 +134,14 @@ To install your dependencies, simply run `lit install` and it will grab any miss
 echo deps >> .gitignore
 ```
 
-Now to run this app can be done with `lit run` or by setting the `LUVI_APP` environment variable.
+Now to run this app can be done with `luvi .`.
 
 ```sh
--- Run the app in a subshell below lit
-lit run arg1 arg2
-
 -- Run the app directly
-LUVI_APP=. lit arg1 arg2
+luvi . -- arg1 arg2
 ```
 
-The arguments in both cases are passed to `main.lua` as `args`.  They are also available as `...`.
+The arguments are passed to `main.lua` as `args`.  They are also available as `...`.
 
 The return value from `main.lua` is the process exit code.
 
