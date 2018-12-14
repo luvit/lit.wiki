@@ -106,7 +106,7 @@ Create the files like before, but this time, make `main.lua` and `package.lua`.
 
 If you want luvit's require system that knows about `libs` and `deps`, make sure to include `luvit/require` in your dependencies.  Also adding `luvit/pretty-print` will create a global `_G.p` that pretty-prints any lua value.  This is very useful for debugging.
 
-```
+```lua
 -- package.lua
 return {
   name = "creationix/myapp",
@@ -121,7 +121,7 @@ return {
 
 The `main.lua` file will be what's run when the executable is executed.
 
-```
+```lua
 -- main.lua
 local meta = require('./package')
 print("My metadata is:")
