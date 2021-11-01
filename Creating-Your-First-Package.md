@@ -4,6 +4,8 @@ Getting started as a lit author is quick and easy.
 
 Lit uses a RSA public key system to authenticate authors and verify they created the code they are trying to publish.  If you have a github account and your local ssh rsa key is added to github then you're ready to go.  Simply run the following with your github username.
 
+Do note that Lit will only accept SSH keys of armor format PEM, `ssh-keygen` in most cases **WILL NOT** default to that format; Furthermore you need to explicitly tell keygen which format to use through the flag `-m PEM`. To check if an existing public key is PEM or not, check the very first line of it where it should start with something similar to `BEGIN RSA PRIVATE KEY`.
+
 ```sh
 lit auth yourusername
 ```
