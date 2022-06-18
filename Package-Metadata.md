@@ -1,15 +1,20 @@
-All packages managed by lit have metadata in the form of a lua table.  This data is free-form and only a few parameters are meaningful to lit.
-
+All packages managed by Lit have metadata in the form of a Lua table.  This data is free-form and only a few parameters are meaningful to Lit.
 
 ## meta.name
 
-The first required field is the `name` field.  This will contain something like `creationix/git` or `luvit/luvit`, or even `crazybob/this/is/long`.  The only requirement is that the first segment in the path is the owner of the package.  It can be an individual github username or a github organization.  In the case of an organization you have to claim the org on lit to publish to it.
+*Required*
 
-The last part of this is also uses as the fallback target when creating executibles with `lit make`.
+The first required field is the `name` field.  This will contain something like `creationix/git` or `luvit/luvit`, or even `crazybob/this/is/long`.  The only requirement is that the first segment in the path is the owner of the package.  It can be an individual GitHub username or a GitHub organization.  In the case of an organization you have to claim the org on Lit to publish to it.
+
+The last part of the name is always the alias that will be used when `lit install` or `lit make`.  For example when a package with the name `creationix/long/pkg` is installed, it would be located under `deps/pkg`.  In a similar way, when `lit make` is used on such a package the executable name would be `pkg`.
+
+Note: Sadly you cannot install two packages or more with the same alias.  That is, you can upload two packages with the names `creationix/component/pkg` and `creationix/another_component/pkg`.  But you will only be able to install one of them locally.
 
 ## meta.version
 
-All packages have a 3-part semver version.  Examples are `0.1.2`, `2.3.12`, or `0.0.100`.  The numbers do have meaning to lit as it automatically will match to the "best" version when matching dependencies.  The basic algorithm is to match the first non-zero number exactly, the next number must be greater or equal, and if there is a third, any will match with preference for the largest.
+*Required*
+
+All packages have a 3-part semver version.  Examples are `0.1.2`, `2.3.12`, or `0.0.100`.  The numbers do have meaning to Lit as it automatically will match to the "best" version when matching dependencies.  The basic algorithm is to match the first non-zero number exactly, the next number must be greater or equal, and if there is a third, any will match with preference for the largest.
 
 A project could have history like this:
 
@@ -23,11 +28,13 @@ A project could have history like this:
  - `1.1.0` - New features added, but nothing breaking
  - `2.0.0` - Breaking changes were introduced...
 
-If these were the versions installed in the database and you asked lit to install version `1.0.1` it would grab `1.1.0`.  If you asked for `0.0.1` it would only grab `0.0.1`.  Version `0.1.0` would map to `0.1.1`.  In this list there are only a few possible versions to use as some strictly replace others.
+If these were the versions installed in the database and you asked Lit to install version `1.0.1` it would grab `1.1.0`.  If you asked for `0.0.1` it would only grab `0.0.1`.  Version `0.1.0` would map to `0.1.1`.  In this list there are only a few possible versions to use as some strictly replace others.
 
 The active versions are: `0.0.1`, `0.0.2`, `0.1.1`, `0.2.0`, `1.1.0`, and `2.0.0`.  When syncing with an upstream, lit will only download the active versions since they will always be preferred over the older versions in each series.
 
 ## meta.dependencies
+
+*Optional*
 
 If your app or library depends on other packages, this is where you declare it.  Please use the full name including the author.  Valid strings include things like `luvit/luvit@2.0.0`, `luvit/require`, and `luvit/pretty-print`.  The version is optional.  If it's present it will match the newest in that series as described above, but if no version is specified, the newest overall is used.
 
@@ -54,6 +61,8 @@ dependencies = {
 ```
 
 ## meta.files
+
+*Optional*
 
 When publishing, you usually don't want to include all the files in your source code tree.  This field lets you specify a set of rules to act as a white-list or black-list. (if the first rule is positive, it's a white-list, of negative, a black-list).  There are also some special variables `$OS` and `$ARCH` useful in publishing platform dependent binaries.  See <Publishing-Compiled-Code> for more details on how to use these.
 
