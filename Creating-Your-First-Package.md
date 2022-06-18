@@ -1,24 +1,30 @@
-Getting started as a lit author is quick and easy.
+Getting started as a lit author is quick and easy!
 
 ## Authentication
 
-Lit uses a RSA public key system to authenticate authors and verify they created the code they are trying to publish.  If you have a github account and your local ssh rsa key is added to github then you're ready to go.  Simply run the following with your github username.
-
-Do note that Lit will only accept SSH keys of armor format PEM, `ssh-keygen` in most cases **WILL NOT** default to that format; Furthermore you need to explicitly tell keygen which format to use through the flag `-m PEM`. To check if an existing public key is PEM or not, check the very first line of it where it should start with something similar to `BEGIN RSA PRIVATE KEY`.
+Lit uses a RSA public key system to authenticate authors and verify they created the code they are trying to publish.  If you have a GitHub account and your local SSH RSA key is added to GitHub then you're ready to go.  Simply run the following with your GitHub username.
 
 ```sh
-lit auth yourusername
+lit auth yourUsername
 ```
 
-This will download your public ssh keys from github and compare their fingerprints with the fingerprint of your key at `$HOME/.ssh/id_rsa`.
+This will download your public ssh keys from GitHub and compare their fingerprints with the fingerprint of your key at `$HOME/.ssh/id_rsa`.
 
-You can use another private key by manually editing the key path in your local litconfig file, but it currently has to be an RSA key and is linked to your github account.
+Do note that Lit will only accept SSH keys of armor format PEM, `ssh-keygen` in most cases **WILL NOT** default to that format anymore; Furthermore you need to explicitly tell keygen which format to use through the flag `-m PEM`. To check if an existing public key is PEM or not, check the very first line of it where it should start with something similar to `BEGIN RSA PRIVATE KEY` (instead of `-----BEGIN OPENSSH PRIVATE KEY-----`).
 
-See the [main README](https://github.com/luvit/lit/blob/master/README.md#upstream-organization-management) for details on claiming a github organization to publish to.
+If you do not already have an SSH RSA key, you can generate one using:
+
+```sh
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com" -m PEG
+```
+
+You can use another private key by manually editing the key path in your local `.litconfig` file, but it currently has to be an RSA key and is linked to your GitHub account.
+
+See the [main README](https://github.com/luvit/lit/blob/master/README.md#upstream-organization-management) for details on claiming a GitHub organization to publish to.
 
 ## Create the Package
 
-We recommend using git to manage the source to your new package.  Create a new repo on github and check the create a README box and choose a license.  Then clone your new empty repo down.
+We recommend using Git to manage the source to your new package.  Create a new repository on GitHub and check the create a README box and choose a license.  Then clone your new empty repository down.
 
 ```sh
 git clone git@github.com:creationix/mylib.git
@@ -45,12 +51,19 @@ touch mylib.lua
 This file will contain metadata and library code.
 
 ```lua
-exports.name = "creationix/mylib"
-exports.version = "0.0.1"
+--[[lit-meta
+  name = "creationix/mylib"
+  version = "0.0.1"
+  homepage = "https://github.com/creationix/mylib"
+  description = "A cool description of my lib that would show on Lit!"
+  license = "MIT"
+]]
 
-function exports.greet(name)
+function greet(name)
   print("Well hello " .. name)
 end
+
+return greet
 ```
 
 If you're testing this library in the context of a larger project, it can live in the `deps` or `libs` folder of that project so that it's available before you publish it.
@@ -82,12 +95,14 @@ return {
 }
 ```
 
-The `init.lua` file will be what's loaded when someone requires your library.  It needs to export something useful.
+The `init.lua` file will be what's loaded when someone requires your library.  It needs to return something useful.
 
 ```lua
-function exports.badadd(a, b)
+function badadd(a, b)
   return a - b
 end
+
+return badadd
 ```
 
 Just like above, this library can be symlinked or embedded in the `libs` or `deps` folder of a project you're using to test it.
@@ -100,13 +115,23 @@ lit publish .
 
 Make sure to point to the folder and not the `package.lua` file.
 
+### Lit init
+
+Instead of having to manually create the initial structure and meta-data, you can make Lit do it for you.  All you have to do is running the following:
+
+```sh
+lit init
+```
+
+This will ask you some questions, such as the name of the package, the license to use and the description, and once done it will create a new directory that contains your project structure and metadata, ready for code.
+
 ### Multi-File Application
 
 Lit also makes it trivial to create single-binary executables with all resources embedded in a zip file at the end of the file.
 
 Create the files like before, but this time, make `main.lua` and `package.lua`.
 
-If you want luvit's require system that knows about `libs` and `deps`, make sure to include `luvit/require` in your dependencies.  Also adding `luvit/pretty-print` will create a global `_G.p` that pretty-prints any lua value.  This is very useful for debugging.
+If you want Luvit's require system that knows about `libs` and `deps`, make sure to include `luvit/require` in your dependencies.  Also adding `luvit/pretty-print` will create a global `_G.p` that pretty-prints any lua value.  This is very useful for debugging.
 
 ```lua
 -- package.lua
@@ -155,7 +180,7 @@ lit make
 
 This will import files according to the `files` rules in `package.lua`.  It will also install any dependencies there.  If they exist in `deps` those will be used, but if not, it will install from the db.
 
-Once you publish your app (make sure to remove `private = true`) others can build it directly with the lit url.
+Once you publish your app (make sure to remove `private = true`) others can build it directly with the Lit URL.
 
 ```sh
 lit publish .
@@ -167,7 +192,7 @@ Then on another machine with nothing more than `lit` installed, run:
 lit make lit://creationix/rye
 ```
 
-You can also install from github urls, http zip urls, and git urls.
+You can also install from GitHub URLs, HTTP zip URLs, and Git URLs. Note this is not available for `lit install`, only for `lit make`.
 
 ```sh
 lit make github://creationix/rye
