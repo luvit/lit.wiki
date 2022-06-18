@@ -86,6 +86,90 @@ Will match `libs/foo.lua` and `package.lua` and `init.lua`, but not `tests/run.l
 
 Do note that there is a big difference between `**` and `*`.  The former will match anything including path separators while the single asterisk will only match the folder specified.  `*.lua` will match `main.lua`, but not `libs/apple.lua`.  All rules match to absolute paths relative to the `package.lua` containing the `rules` list.
 
+## meta.private
+
+*Optional*
+
+Boolean. Don't allow publishing.
+TBD.
+
+## meta.obsolete
+
+*Optional*
+
+Boolean. Hide from search results.
+TBD.
+
+## meta.description
+
+*Optional*
+
+String.
+TBD.
+
+## meta.keywords
+
+*Optional*
+
+Table, list of strings.
+TBD.
+
+## meta.tags
+
+*Optional*
+
+Table, list of strings.
+TBD.
+
+## meta.homepage
+
+*Optional*
+
+String.
+TBD.
+
+## meta.license
+
+*Optional*
+
+String.
+TBD.
+
+## meta.licenses
+
+*Optional*
+
+String, table of strings.
+TBD.
+
+## meta.author
+
+*Optional*
+
+Table. person `{name=name, email=email, url=url}`.
+TBD.
+
+## meta.contributors
+
+*Optional*
+
+Table, list of people.
+TBD.
+
+## meta.dependencies
+
+*Optional*
+
+Table, list of strings.
+TBD.
+
+## meta.luvi
+
+*Optional*
+
+Table, `{flavor=flavor,version=version}`.
+TBD.
+
 ## Metadata Storage
 
 There are two ways to embed metadata in a package.  One is in the code itself as modifications to the `exports` table first thing in the file.
