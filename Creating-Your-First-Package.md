@@ -17,6 +17,7 @@ If you do not already have an SSH RSA key, you can generate one using:
 ```sh
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com" -m PEG
 ```
+After that you need to [link the generated key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
 You can use another private key by manually editing the key path in your local `.litconfig` file, but it currently has to be an RSA key and is linked to your GitHub account.
 
@@ -120,10 +121,12 @@ Make sure to point to the folder and not the `package.lua` file.
 Instead of having to manually create the initial structure and meta-data, you can make Lit do it for you.  All you have to do is running the following:
 
 ```sh
+mkdir mylib
+cd mylib
 lit init
 ```
 
-This will ask you some questions, such as the name of the package, the license to use and the description, and once done it will create a new directory that contains your project structure and metadata, ready for code.
+This will ask you some questions, such as the name of the package, the license to use and the description, and once done it will create either a `package.lua` or a `init.lua` (depending on your choice) that contains your project's metadata, ready for your code.
 
 ### Multi-File Application
 
