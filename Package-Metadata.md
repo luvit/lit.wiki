@@ -68,7 +68,7 @@ When publishing, you usually don't want to include all the files in your source 
 
 The filter will walk all trees by default, even if no file in those trees matches, so if you have some large folders you wish to ignore, add them as negative rules like `!docs` or `!tests`.
 
-For a lua module, a good positive rule is usually `**.lua` which will include all lua files in all walked trees.
+For a Lua module, a good positive rule is usually `**.lua` which will include all Lua files in all walked trees.
 
 The rules are evaluated in order so that lower down rules have higher precedence.
 
@@ -90,89 +90,97 @@ Do note that there is a big difference between `**` and `*`.  The former will ma
 
 *Optional*
 
-Boolean. Don't allow publishing.
-TBD.
+When set to `true`, Lit will prevent any `lit publish` command from actually publishing the package. Useful when testing your package and don't want to accidentally publish it.
 
 ## meta.obsolete
 
 *Optional*
 
-Boolean. Hide from search results.
-TBD.
+When set to `true`, Lit will hide the package from appearing in any search results. Useful for deprecating packages.
 
 ## meta.description
 
 *Optional*
 
-String.
-TBD.
+A string used to show description of the package. Useful for describing the package purpose with search results.
 
 ## meta.keywords
 
 *Optional*
 
-Table, list of strings.
-TBD.
+An array of strings used to get better search results and more accurate ones.
 
 ## meta.tags
 
 *Optional*
 
 Table, list of strings.
-TBD.
+Description of this field to be done.
 
 ## meta.homepage
 
 *Optional*
 
-String.
-TBD.
+A URL string of where at to find the package. Examples of this can be: the main website of the package, the Git repo of the package, the source-file of the package, etc.
 
 ## meta.license
 
 *Optional*
 
-String.
-TBD.
+A string value describing the name of this package's license. For example: `MIT`, `Apache License 2.0`, etc.
 
 ## meta.licenses
 
 *Optional*
 
-String, table of strings.
-TBD.
+An array of strings used to describe a dual licensed package. Each string value representing a possible license of the package. For example: `{"MIT", "Apache License 2.0"}`, `{"LGPL", "GPL"}`, etc.
 
 ## meta.author
 
 *Optional*
 
 Table. person `{name=name, email=email, url=url}`.
-TBD.
+A table structure that better represents the author of this package. Available field are:
+ - name: string.
+ - email: string.
+ - url: string.
+
+An example of this structure:
+```lua
+--[[lit-meta
+  name = "username/mylib"
+  version = "0.0.1"
+  author = {name = "Tim Caswell", email = "your_email@example.com", url = "my-personal-website.example.com"}
+]]
+```
 
 ## meta.contributors
 
 *Optional*
 
-Table, list of people.
-TBD.
-
-## meta.dependencies
-
-*Optional*
-
-Table, list of strings.
-TBD.
+An array of strings documenting the names of package's contributors.
 
 ## meta.luvi
 
 *Optional*
 
-Table, `{flavor=flavor,version=version}`.
-TBD.
+Makes sure Lit uses the specified Luvi version to `lit make` the package. Available fields are:
+  - flavor: string (one of `"regular"`, `"tiny"`. Default `"regular"`).
+  - version: string (e.x. `"2.13.0"`, `"2.9.0"`. Default latest).
+  - url: string (a template of the URL, where `"%s %s %s"` would result in `version flavor arch`. E.x `https://github.com/luvit/luvi/releases/download/v%s/luvi-%s-%s`).
 
 ## Metadata Storage
 
-There are two ways to embed metadata in a package.  One is in the code itself as modifications to the `exports` table first thing in the file.
+There are three ways to embed metadata in a package.  One is in the code itself by having the following comment scheme:
+
+```lua
+--[[lit-meta
+  name = "creationix/happy"
+  version = "1.2.3"
+]]
+```
+
+Another way is by directly modifying the `exports` table as follows:
 
 ```lua
 exports.name = "creationix/happy"
@@ -186,7 +194,7 @@ The metadata scanner will evaluate the lua code in a sandbox that bails on the f
 
 Using this format, you can publish single-file packages to lit.  When publishing or adding them, simply point to the lua file directly `lit publish happy.lua`.
 
-If the package is a folder, then lit will search for `package.lua` first and then `init.lua` if that's not found.
+If the package is a folder, then Lit will search for `package.lua` first and then `init.lua` if that's not found.
 Generally init.lua will be your main exports and contain code and have exports embedded at the top just like single-file packages.  But since `package.lua` is used exclusively for lit metadata, it's format is generally:
 
 ```lua
