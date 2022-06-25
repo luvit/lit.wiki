@@ -19,7 +19,7 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com" -m PEM
 ```
 After that you need to [link the generated key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
-You can use another private key by manually editing the key path in your local `.litconfig` file, but it currently has to be an RSA key and is linked to your GitHub account.
+You can use another private key by manually editing the key path in your local `litconfig` file, but it currently has to be an RSA key and is linked to your GitHub account.
 
 See the [main README](https://github.com/luvit/lit/blob/master/README.md#upstream-organization-management) for details on claiming a GitHub organization to publish to.
 
