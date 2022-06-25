@@ -15,7 +15,7 @@ Do note that Lit will only accept SSH keys of armor format PEM, `ssh-keygen` in 
 If you do not already have an SSH RSA key, you can generate one using:
 
 ```sh
-ssh-keygen -t rsa -b 4096 -C "your_email@example.com" -m PEG
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com" -m PEM
 ```
 After that you need to [link the generated key to your GitHub account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
 
