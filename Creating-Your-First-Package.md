@@ -8,6 +8,11 @@ Lit uses a RSA public key system to authenticate authors and verify they created
 lit auth yourUsername
 ```
 
+> [!NOTE]
+> If you are using Lit in CI such as in Github Actions, make sure to provide all three arguments.
+> This should apply to any case where standard input is not a TTY causing readline to hard fail.
+> `lit auth username name email`. See [this](https://github.com/Lyrth/lit-test-package/blob/master/.github/actions/lit-publish-action/action.yaml) for demo.
+
 This will download your public ssh keys from GitHub and compare their fingerprints with the fingerprint of your key at `$HOME/.ssh/id_rsa`.
 
 Do note that Lit will only accept SSH keys of armor format PEM, `ssh-keygen` in most cases **WILL NOT** default to that format anymore; Furthermore you need to explicitly tell keygen which format to use through the flag `-m PEM`. To check if an existing public key is PEM or not, check the very first line of it where it should start with something similar to `BEGIN RSA PRIVATE KEY` (instead of `-----BEGIN OPENSSH PRIVATE KEY-----`).
